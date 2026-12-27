@@ -28,7 +28,7 @@
         /* ==================== TEMA TERANG NUANSA PERAK & ABU-ABU ==================== */
         html:not(.dark) body {
             background: linear-gradient(135deg, #d1d5db 0%, #e5e7eb 50%, #c7cdd6 100%) !important;
-            color: #1f2937
+            color: #1f2937;
         }
         html:not(.dark) .bg-white {
             background-color: #f3f4f6 !important;
@@ -196,9 +196,7 @@
         html.dark tbody tr.bg-blue-50\/40 {
             background-color: rgba(30, 58, 138, 0.22) !important;
         }
-        html.dark .bg-white\/80 {
-            background-color: rgba(16, 24, 41, 0.88) !important;
-        }
+
         /* Memperluas area klik/tap dan kejelasan fokus pada kotak input laporan harian */
         .daily-input-cell {
             cursor: text;
@@ -285,20 +283,6 @@
             background-color: #152136 !important;
             box-shadow: 3px 0 8px -2px rgba(0, 0, 0, 0.45);
         }
-        html:not(.dark) .freeze-pjp-table tfoot td.sticky-col-footer {
-            position: sticky;
-            left: 0;
-            z-index: 15;
-            background-color: #d1d5db;
-            box-shadow: 3px 0 6px -2px rgba(15, 23, 42, 0.16);
-        }
-        html.dark .freeze-pjp-table tfoot td.sticky-col-footer {
-            position: sticky;
-            left: 0;
-            z-index: 15;
-            background-color: #152136;
-            box-shadow: 3px 0 8px -2px rgba(0, 0, 0, 0.45);
-        }
 
         /* Animasi Running Text Informasi Laporan Terakhir */
         @keyframes marqueeInfoScroll {
@@ -333,6 +317,16 @@
         }
         .running-info-wrap:hover .running-info-track {
             animation-play-state: paused;
+        }
+
+        /* Tombol kalender tersembunyi untuk date picker native */
+        .native-date-overlay {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
         }
 
         @media print {
@@ -590,17 +584,14 @@
             "Holid Ariyanto",
             "Mangapul Hasugian",
             "Rozali",
-            "Soleharto"
-        ];
-        DEFAULT_WASPIP_REGU_APLUS_B[DEFAULT_WASPIP_REGU_APLUS_B.length - 1] = "Solehartoni";
-        DEFAULT_WASPIP_REGU_APLUS_B.push(
+            "Solehartoni",
             "Syafda Syahdina",
             "Yusri Affandi",
             "Edwar B Naswan",
             "Gandung Wijatwoko",
             "Sanro Sumuang Pardede",
             "Donny B Ingra"
-        );
+        ];
 
         // Data default awal laporan PIP Laut Sampur DU-1556
         const DEFAULT_DATA = {
@@ -980,7 +971,15 @@
             syncMultiStoreToAppsScript();
         }
 
-        // ==================== SINKRONISASI GOOGLE APPS SCRIPT ====================
+        // ==================== SINKRONISASI GOOGLE APPS SCRIPT (GAS & GITHUB PAGES) ====================
+        const GAS_WEBAPP_URL_KEY = 'pip_gas_webapp_url';
+        let gasWebAppUrl = '';
+        try {
+            gasWebAppUrl = localStorage.getItem(GAS_WEBAPP_URL_KEY) || '';
+        } catch (e) {
+            gasWebAppUrl = '';
+        }
+
         function isGoogleAppsScriptEnv() {
             return typeof window !== 'undefined' &&
                 window.google &&
@@ -988,44 +987,159 @@
                 window.google.script.run;
         }
 
+        function hasExternalGasApi() {
+            return !isGoogleAppsScriptEnv() && Boolean(String(gasWebAppUrl || '').trim());
+        }
+
+        function saveGasWebAppUrlSetting() {
+            if (!isCurrentUserAdmin()) return;
+            const inp = document.getElementById('gasWebAppUrlInput');
+            if (!inp) return;
+            const urlVal = inp.value.trim();
+            gasWebAppUrl = urlVal;
+            try {
+                if (urlVal) localStorage.setItem(GAS_WEBAPP_URL_KEY, urlVal);
+                else localStorage.removeItem(GAS_WEBAPP_URL_KEY);
+            } catch (e) {}
+            if (urlVal) {
+                testAndSyncGasApi();
+            } else {
+                showModal("URL API Dihapus", "Aplikasi sekarang berjalan dalam mode lokal (localStorage).", '<i class="fa-solid fa-circle-info text-blue-500"></i>');
+                render();
+            }
+        }
+
+        async function testAndSyncGasApi() {
+            if (!gasWebAppUrl) return;
+            try {
+                const res = await fetch(`${gasWebAppUrl}?action=getData`, { method: 'GET' });
+                const json = await res.json();
+                if (json && json.status === 'ok') {
+                    if (json.multiStore && typeof json.multiStore === 'object') {
+                        multiStore = normalizeMultiLocationStore(json.multiStore);
+                        activeLocationId = multiStore.activeLocationId;
+                        appData = multiStore.locations[activeLocationId];
+                        localStorage.setItem(STORAGE_KEY_MULTI, JSON.stringify(multiStore));
+                    }
+                    if (Array.isArray(json.users) && json.users.length > 0) {
+                        userAccounts = json.users;
+                        localStorage.setItem('pip_user_accounts', JSON.stringify(userAccounts));
+                    }
+                    ensureAllPjpAndRegionsHavePeti(false);
+                    render();
+                    showModal("Koneksi Berhasil!", "Berhasil terhubung dan menarik data terbaru dari Google Sheets melalui Web App API.", '<i class="fa-solid fa-circle-check text-emerald-500"></i>');
+                } else {
+                    showModal("Respon Tidak Valid", (json && json.message) || "URL tidak mengembalikan status OK.", '<i class="fa-solid fa-triangle-exclamation text-amber-500"></i>');
+                }
+            } catch (err) {
+                showModal("Gagal Terhubung", "Pastikan URL deployment benar dan akses Web App diatur ke 'Siapa saja (Anyone)'.\nDetail: " + err.message, '<i class="fa-solid fa-circle-xmark text-rose-500"></i>');
+            }
+        }
+
         let gasSyncDebounceTimer = null;
         function syncMultiStoreToAppsScript() {
-            if (!isGoogleAppsScriptEnv()) return;
             if (gasSyncDebounceTimer) clearTimeout(gasSyncDebounceTimer);
-            gasSyncDebounceTimer = setTimeout(() => {
-                try {
-                    const author = currentUser ? currentUser.username : 'Petugas';
-                    window.google.script.run
-                        .withFailureHandler(err => console.warn('Sync GAS saveData gagal:', err))
-                        .serverSaveData(deepCloneSafe(multiStore, {}), author);
-                } catch (e) {}
-            }, 600);
+            const author = currentUser ? currentUser.username : 'Petugas';
+
+            if (isGoogleAppsScriptEnv()) {
+                gasSyncDebounceTimer = setTimeout(() => {
+                    try {
+                        window.google.script.run
+                            .withFailureHandler(err => console.warn('Sync GAS saveData gagal:', err))
+                            .serverSaveData(deepCloneSafe(multiStore, {}), author);
+                    } catch (e) {}
+                }, 600);
+            } else if (hasExternalGasApi()) {
+                gasSyncDebounceTimer = setTimeout(() => {
+                    fetch(gasWebAppUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'saveData',
+                            multiStore: deepCloneSafe(multiStore, {}),
+                            updatedBy: author
+                        })
+                    }).catch(err => console.warn('Sync External API saveData gagal:', err));
+                }, 800);
+            }
         }
 
         function syncUsersToAppsScript() {
-            if (!isGoogleAppsScriptEnv()) return;
-            try {
-                window.google.script.run
-                    .withFailureHandler(err => console.warn('Sync GAS saveUsers gagal:', err))
-                    .serverSaveUsers(deepCloneSafe(userAccounts, []));
-            } catch (e) {}
+            if (isGoogleAppsScriptEnv()) {
+                try {
+                    window.google.script.run
+                        .withFailureHandler(err => console.warn('Sync GAS saveUsers gagal:', err))
+                        .serverSaveUsers(deepCloneSafe(userAccounts, []));
+                } catch (e) {}
+            } else if (hasExternalGasApi()) {
+                fetch(gasWebAppUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'saveUsers',
+                        users: deepCloneSafe(userAccounts, [])
+                    })
+                }).catch(err => console.warn('Sync External API saveUsers gagal:', err));
+            }
         }
 
         function syncArchiveToAppsScript(archiveRecord) {
-            if (!isGoogleAppsScriptEnv()) return;
-            try {
-                const author = currentUser ? currentUser.username : 'Petugas';
-                window.google.script.run
-                    .withFailureHandler(err => console.warn('Sync GAS archiveDailyReport gagal:', err))
-                    .serverArchiveDailyReport(deepCloneSafe(multiStore, {}), archiveRecord, author);
-            } catch (e) {}
+            const author = currentUser ? currentUser.username : 'Petugas';
+            if (isGoogleAppsScriptEnv()) {
+                try {
+                    window.google.script.run
+                        .withFailureHandler(err => console.warn('Sync GAS archiveDailyReport gagal:', err))
+                        .serverArchiveDailyReport(deepCloneSafe(multiStore, {}), archiveRecord, author);
+                } catch (e) {}
+            } else if (hasExternalGasApi()) {
+                fetch(gasWebAppUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'archiveDailyReport',
+                        multiStore: deepCloneSafe(multiStore, {}),
+                        archiveRecord,
+                        petugas: author
+                    })
+                }).catch(err => console.warn('Sync External API archiveDailyReport gagal:', err));
+            }
         }
 
         function hydrateFromAppsScriptOnLoad() {
-            if (!isGoogleAppsScriptEnv()) return;
-            try {
-                window.google.script.run
-                    .withSuccessHandler(res => {
+            if (isGoogleAppsScriptEnv()) {
+                try {
+                    window.google.script.run
+                        .withSuccessHandler(res => {
+                            if (!res || res.status !== 'ok') return;
+                            let updated = false;
+                            if (res.multiStore && typeof res.multiStore === 'object') {
+                                multiStore = normalizeMultiLocationStore(res.multiStore);
+                                activeLocationId = multiStore.activeLocationId;
+                                appData = multiStore.locations[activeLocationId];
+                                try {
+                                    localStorage.setItem(STORAGE_KEY_MULTI, JSON.stringify(multiStore));
+                                } catch (e) {}
+                                updated = true;
+                            }
+                            if (Array.isArray(res.users) && res.users.length > 0) {
+                                userAccounts = res.users;
+                                try {
+                                    localStorage.setItem('pip_user_accounts', JSON.stringify(userAccounts));
+                                } catch (e) {}
+                                updated = true;
+                            }
+                            if (updated) {
+                                ensureAllPjpAndRegionsHavePeti(false);
+                                render();
+                            }
+                        })
+                        .withFailureHandler(err => console.warn('Gagal memuat data awal dari GAS:', err))
+                        .serverGetData();
+                } catch (e) {}
+            } else if (hasExternalGasApi()) {
+                fetch(`${gasWebAppUrl}?action=getData`, { method: 'GET' })
+                    .then(r => r.json())
+                    .then(res => {
                         if (!res || res.status !== 'ok') return;
                         let updated = false;
                         if (res.multiStore && typeof res.multiStore === 'object') {
@@ -1049,9 +1163,8 @@
                             render();
                         }
                     })
-                    .withFailureHandler(err => console.warn('Gagal memuat data awal dari GAS:', err))
-                    .serverGetData();
-            } catch (e) {}
+                    .catch(err => console.warn('Gagal memuat data awal dari API eksternal:', err));
+            }
         }
 
         function switchReportLocation(locId) {
@@ -1208,7 +1321,6 @@
                 const locData = multiStore.locations[loc.id];
                 if (!locData) return;
 
-                // Hanya membaca data dari laporan yang sudah disimpan / dilaporkan (history)
                 const historyList = Array.isArray(locData.history) ? locData.history : [];
                 if (historyList.length === 0) return;
 
@@ -1245,7 +1357,6 @@
                 const locData = multiStore.locations[loc.id];
                 if (!locData || !locData.stpBukitKijang || !Array.isArray(locData.stpBukitKijang.petiList)) return;
 
-                // Kelompokkan peti berdasarkan Nama PJP (1 PJP bisa menempati lebih dari 1 peti)
                 const petiByPjp = new Map();
                 locData.stpBukitKijang.petiList.forEach(peti => {
                     const pjpName = String(peti.namaPjp || '').trim().toUpperCase();
@@ -1274,9 +1385,6 @@
                         return;
                     }
 
-                    // Jika 1 PJP memiliki lebih dari 1 peti:
-                    // Pertahankan isi peti-peti sebelumnya, dan masukkan seluruh selisih/penambahan produksi baru ke peti terakhir.
-                    // Jika total stok berkurang (misalnya akibat Kirim Loby), kurangi mulai dari peti terakhir terlebih dahulu.
                     const lastIdx = assignedPetis.length - 1;
                     let runningKg = 0;
                     let runningKpl = 0;
@@ -1293,7 +1401,6 @@
                         runningKpl += allowedKpl;
                     }
 
-                    // Seluruh sisa / penambahan produksi baru masuk otomatis ke peti terakhir
                     assignedPetis[lastIdx].stokKg = Math.max(0, targetKg - runningKg);
                     assignedPetis[lastIdx].stokKpl = Math.max(0, targetKpl - runningKpl);
                 });
@@ -1304,7 +1411,6 @@
             const target = String(pjpName || '').trim().toUpperCase();
             if (!target) return;
 
-            // Hitung total stok dari seluruh peti yang ditempati PJP ini di STP
             let totalPetiKg = 0;
             let totalPetiKpl = 0;
             let hasPeti = false;
@@ -1576,50 +1682,59 @@
             const list = customList || appData.cvList;
             const totals = calculateTotals(list);
             const isDarat = loc.type === 'DARAT';
-            const unitLabel = isDarat ? 'Unit Front ' : 'Unit Ponton';
+            const unitLabel = isDarat ? 'Unit Front  ' : 'Unit Ponton  ';
             const unitCode = isDarat ? 'Front' : 'PIP';
+            const fmtDash = (val) => (Number(val) > 0 ? formatNumber(val) : '-');
 
-            let text = `Laporan Pengawasan Produksi Harian ${loc.label} DU-${m.du}\n`;
-            text += `====================\n`;
-            text += `Hari    : *${m.hari}*\n`;
+            let text = `*Laporan Pengawasan Produksi Harian ${loc.label} DU-${m.du}*\n`;
+            text += `=================================\n`;
+            text += `Hari        : *${m.hari}*\n`;
             text += `Tanggal :  ${formatWaDateSpacing(m.tanggal)}\n`;
-            text += `Jam     : *${m.jam}*\n`;
-            text += `====================\n\n\n`;
+            text += `Jam        : *${m.jam}*\n`;
+            text += `=================================\n\n\n\n`;
 
             list.forEach((cv, idx) => {
                 const numLabel = idx === 0 ? '1' : String(idx + 1).padStart(2, '0');
-                const kirimKgText = Number(cv.kirimKg) > 0 ? formatNumber(cv.kirimKg) : '-';
-                const kirimKplText = Number(cv.kirimKpl) > 0 ? formatNumber(cv.kirimKpl) : '-';
+                const isFirst = idx === 0;
 
                 text += `${numLabel}. ${cv.name}\n`;
-                text += `No. SP : ${cv.sp}\n`;
-                text += `Masa Berlaku SP : ${cv.spMasa}\n`;
-                text += `No. SPKP : ${cv.spkp}\n`;
-                text += `Masa Berlaku SPKP : ${cv.spkpMasa}\n\n`;
-                text += `DU           : ${m.du}\n`;
-                text += `Laut         : ${m.laut}\n`;
-                text += `${unitLabel}  : ${formatNumber(cv.ponton)} Unit\n`;
-                text += `Operasi      : ${formatNumber(cv.operasi)} Unit\n`;
-                text += `Stop         : ${formatNumber(cv.stop)} Unit\n\n`;
-                text += `Produksi     : ${formatNumber(cv.produksiKg)} Kg / ${formatNumber(cv.produksiKpl)} Kpl\n`;
-                text += `S/D Produksi : ${formatNumber(cv.sdProduksiKg)} Kg / ${formatNumber(cv.sdProduksiKpl)} Kpl\n`;
-                text += `Kirim / Loby : ${kirimKgText} Kg / ${kirimKplText} Kpl\n`;
-                text += `Stock di pos : ${formatNumber(cv.stockKg)} Kg / ${formatNumber(cv.stockKpl)} Kpl\n`;
-                text += `Ket : ${cv.ket}\n`;
-                text += `====================\n\n`;
+                if (isFirst) {
+                    text += `No. SP: ${cv.sp}\n`;
+                    text += `Masa Berlaku SP: ${cv.spMasa}\n`;
+                    text += `No. SPKP  ${cv.spkp}\n`;
+                    text += `Masa Berlaku SPKP: ${cv.spkpMasa}\n\n`;
+                } else {
+                    text += `No. SP : ${cv.sp}\n`;
+                    text += `Masa Berlaku SP : ${cv.spMasa}\n`;
+                    text += `No. SPKP : ${cv.spkp}\n`;
+                    text += `Masa Berlaku SPKP : ${cv.spkpMasa}\n\n`;
+                }
+                text += `DU                  : ${m.du}\n`;
+                text += `Laut                : ${m.laut}\n`;
+                text += `${unitLabel}: ${fmtDash(cv.ponton)} Unit\n`;
+                text += `Operasi          : ${fmtDash(cv.operasi)} Unit\n`;
+                text += `Stop               : ${fmtDash(cv.stop)} Unit\n\n`;
+                text += `Produksi        : ${fmtDash(cv.produksiKg)} Kg / ${fmtDash(cv.produksiKpl)} Kpl\n`;
+                text += `S/D Produksi : ${fmtDash(cv.sdProduksiKg)} Kg / ${fmtDash(cv.sdProduksiKpl)} Kpl\n`;
+                text += `Kirim / Loby   : ${fmtDash(cv.kirimKg)} Kg / ${fmtDash(cv.kirimKpl)} Kpl\n`;
+                text += `Stock di pos   : ${fmtDash(cv.stockKg)} / ${fmtDash(cv.stockKpl)} Kpl\n`;
+                text += `Ket                  : ${cv.ket}\n`;
+                text += `=================================\n\n`;
             });
 
+            text += `\n`;
             const monthYearLabel = formatWaMonthYearTitle(m.tanggal);
             text += `- Total ${unitCode} ber SPKP Beroperasi : ${formatNumber(totals.operasi)} Unit\n`;
             text += `- Total Produksi Harian ${unitCode} DU ${m.du} : ${formatNumber(totals.produksiKg)} Kg / ${formatNumber(totals.produksiKpl)} Kpl\n`;
-            text += `- Total Produksi S/D ${unitCode} DU ${m.du}${monthYearLabel ? ' ' + monthYearLabel : ''} : ${formatNumber(totals.sdProduksiKg)} Kg / ${formatNumber(totals.sdProduksiKpl)} Kpl\n\n\n`;
+            text += `- Total Produksi S/D ${unitCode} DU ${m.du}${monthYearLabel ? ' ' + monthYearLabel : ''} : ${formatNumber(totals.sdProduksiKg)} Kg / ${formatNumber(totals.sdProduksiKpl)} Kpl\n`;
+            text += `=================================\n\n`;
 
             const p = appData.pengawasan;
             const activeReguList = p.activeRegu === "Waspip Regu Aplus B" ? p.waspipReguAplusB : p.waspipReguA;
             const reguHeading = p.activeRegu === "Waspip Regu Aplus B" ? "WASPIP Regu Aplus B" : "WASPIP Aplus A";
 
             text += `*Pengawas & Pengaman*\n`;
-            text += `====================\n`;
+            text += `=================================\n`;
             text += `Sektor Tengah ${m.laut}\n\n`;
             text += `*Section Head* :\n`;
             p.sectionHead.forEach(sh => { text += `- ${sh}\n`; });
@@ -1898,7 +2013,6 @@
             selectedPeriodFilter = tgl;
             syncPetiStockFromProductionReports();
 
-            // Hitung tanggal berikutnya (+1 hari) dan perbarui Hari & Tanggal Input Laporan
             const currentIso = ddmmyyyyToIsoDate(tgl);
             const nextDateObj = new Date(currentIso + 'T12:00:00');
             let nextTglStr = tgl;
@@ -1912,7 +2026,6 @@
                 appData.metadata.hari = nextHariStr;
             }
 
-            // Reset input Produksi Harian & Kirim Loby menjadi 0 untuk sesi hari berikutnya (S/D Produksi, S/D Kirim & Stock Akhir tetap terjaga)
             (appData.cvList || []).forEach(cv => {
                 cv.produksiKg = 0;
                 cv.produksiKpl = 0;
@@ -1920,7 +2033,6 @@
                 cv.kirimKpl = 0;
             });
 
-            // Langsung arahkan layar ke halaman Rekap Laporan untuk tanggal yang baru disimpan
             currentTab = 'table';
             tablePeriodMode = 'daily';
             selectedPeriodFilter = tgl;
@@ -2177,7 +2289,6 @@
                 const idx = appData.cvList.findIndex(c => c.id === Number(idRaw));
                 if (idx !== -1) appData.cvList[idx] = payload;
 
-                // Ikut perbarui No. SP, Masa SP, No. SPKP, Masa SPKP, dan Nama PJP pada arsip riwayat laporan
                 if (Array.isArray(appData.history)) {
                     appData.history.forEach(histEntry => {
                         if (!histEntry || !Array.isArray(histEntry.cvList)) return;
@@ -2234,11 +2345,6 @@
             isEditingRekapDaily = false;
             rekapEditDraftList = [];
             rekapEditTargetDate = '';
-            render();
-        }
-
-        function setSelectedPeriodFilter(val) {
-            selectedPeriodFilter = val;
             render();
         }
 
@@ -2346,7 +2452,6 @@
             appData.history[targetIdx].savedAt = new Date().toLocaleString('id-ID') + ' (Diedit)';
             appData.history[targetIdx].savedBy = currentUser ? currentUser.username : 'Petugas';
 
-            // Jika tanggal yang diedit adalah laporan harian terbaru, sinkronkan juga saldo S/D & Stock pada master aktif
             const sortedReports = getAllAvailableReportsForRekap();
             if (sortedReports[0] && sortedReports[0].metadata && String(sortedReports[0].metadata.tanggal || '').trim() === rekapEditTargetDate) {
                 (appData.cvList || []).forEach(masterCv => {
@@ -2595,7 +2700,6 @@
                 };
             }
 
-            // Mode pjp_monthly
             const monthKeys = Array.from(new Set(reports.map(r => {
                 const iso = parseDateSortKey(r.metadata.tanggal);
                 return iso.length >= 7 ? iso.slice(0, 7) : '';
@@ -2680,7 +2784,7 @@
             const unitHeaderLabel = loc.type === 'DARAT' ? 'UNIT FRONT' : 'UNIT PIP';
             const showSpkpColumn = !isYearly;
             const totalColspan = isYearly ? 32 : (isMonthly ? 10 : 18);
-            const footerLabelColspan = isYearly ? 2 : (isMonthly ? 4 : 4);
+            const footerLabelColspan = isYearly ? 2 : 4;
             const reportHeading = getReportHeadingByPeriodMode();
 
             const colgroupHtml = isYearly ? `
@@ -2930,7 +3034,6 @@
             const styleText = parsedDoc.querySelector('style') ? parsedDoc.querySelector('style').textContent : '';
             const bodyInnerHtml = parsedDoc.body ? parsedDoc.body.innerHTML : '';
 
-            // Gunakan lebar & margin yang sama persis dengan pratinjau cetak (13in x 8.5in Landscape, margin 4mm 5mm)
             const pdfWrapper = document.createElement('div');
             pdfWrapper.style.width = '1210px';
             pdfWrapper.style.maxWidth = '1210px';
@@ -3158,38 +3261,11 @@
                         table tr th:first-child, table tr td:first-child { border-left: none; }
                         table tr th:last-child, table tr td:last-child { border-right: none; }
                         th, td {
-                            padding: ${isYearly ? '2.5px 2px' : '3px 3px'};
-                            vertical-align: middle;
-                            overflow-wrap: break-word;
-                            word-wrap: break-word;
-                            line-height: 1.15;
-                        }
-                        thead { display: table-header-group; }
-                        tfoot { display: table-footer-group; }
-                        tr { page-break-inside: avoid; }
-                        th {
-                            background-color: #162238;
-                            color: #ffffff;
-                            font-weight: 700;
-                            text-align: center;
-                            letter-spacing: 0.2px;
-                            line-height: 1.15;
-                            padding-top: ${isYearly ? '3.5px' : '4px'};
-                            padding-bottom: ${isYearly ? '3.5px' : '4px'};
-                        }
-                        table th, table td {
-                            border: 1px solid #94a3b8;
-                        }
-                        table tr:first-child th { border-top: none; }
-                        table tr:last-child td { border-bottom: none; }
-                        table tr th:first-child, table tr td:first-child { border-left: none; }
-                        table tr th:last-child, table tr td:last-child { border-right: none; }
-                        th, td {
                             padding: ${isYearly ? '3.5px 2.5px' : '4.5px 4px'};
                             vertical-align: middle;
                             overflow-wrap: break-word;
                             word-wrap: break-word;
-                            line-height: 1.25;
+                            line-height: 1.2;
                         }
                         thead { display: table-header-group; }
                         tfoot { display: table-footer-group; }
@@ -3245,30 +3321,6 @@
                             align-items: flex-start;
                             gap: 18px;
                             page-break-inside: avoid;
-                        }
-                        .sign-note {
-                            font-size: 9.2px;
-                            color: #475569;
-                            max-width: 48%;
-                            line-height: 1.35;
-                        }
-                        .sign-boxes {
-                            display: flex;
-                            gap: 40px;
-                            flex: 1;
-                            justify-content: flex-end;
-                        }
-                        .sign-box {
-                            text-align: center;
-                            flex: 1;
-                            min-width: 200px;
-                            max-width: 280px;
-                            font-size: 9.5px;
-                        }
-                        .sign-role {
-                            font-weight: 700;
-                            color: #334155;
-                            margin-bottom: 28px;
                         }
                         .sign-note {
                             font-size: 9.8px;
@@ -3427,7 +3479,6 @@
         function triggerBrowserPrintWithFallback() {
             const docHtml = buildPrintableRekapDocumentHtml();
 
-            // Pastikan #directPrintSheet selalu terisi dokumen cetak terbaru yang identik dengan pratinjau
             const parser = new DOMParser();
             const parsedDoc = parser.parseFromString(docHtml, 'text/html');
             const styleText = parsedDoc.querySelector('style') ? parsedDoc.querySelector('style').textContent : '';
@@ -3442,7 +3493,6 @@
             }
             printSheet.innerHTML = `<style>${styleText}</style>${bodyInnerHtml}`;
 
-            // Metode 1: Buka jendela cetak baru (lebih andal daripada print() pada iframe srcdoc di sandbox/GAS)
             let printWin = null;
             try {
                 printWin = window.open('', '_blank', 'width=1200,height=820');
@@ -3471,7 +3521,6 @@
                 }
             }
 
-            // Metode 2 (Fallback otomatis jika pop-up diblokir): Cetak langsung dari #directPrintSheet
             try {
                 document.body.classList.add('printing-rekap-sheet');
                 window.focus();
@@ -3544,7 +3593,6 @@
 
             const printableHtml = buildPrintableRekapDocumentHtml();
 
-            // Sinkronkan #directPrintSheet agar selalu identik 100% dengan Pratinjau / Hasil Cetak
             const parser = new DOMParser();
             const parsedDoc = parser.parseFromString(printableHtml, 'text/html');
             const styleText = parsedDoc.querySelector('style') ? parsedDoc.querySelector('style').textContent : '';
@@ -3560,8 +3608,6 @@
             printSheet.innerHTML = `<style>${styleText}</style>${bodyInnerHtml}`;
 
             document.body.classList.add('printing-rekap-sheet');
-
-            // Tampilkan pratinjau cetak; pengguna mencetak langsung dari tombol "Cetak Sekarang" atau "Simpan PDF"
             openPrintPreviewModal(printableHtml);
         }
 
@@ -3753,7 +3799,6 @@
         function renderDailyTab() {
             const loc = getActiveLocationInfo();
             const isDarat = loc.type === 'DARAT';
-            const unitHeaderLabel = isDarat ? 'UNIT FRONT' : 'UNIT PIP';
             const allDailyCvList = appData.cvList || [];
             const dailyQueryClean = dailyPjpSearchQuery.trim().toLowerCase();
             const filteredDailyCvList = dailyQueryClean
@@ -3879,7 +3924,6 @@
                             </div>
                         </div>
 
-                        <!-- Form Ringkas Input Laporan Harian (Grid Kartu) -->
                         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
                             ${filteredDailyCvList.length === 0 ? `
                                 <div class="col-span-full py-10 text-center bg-slate-50 border border-dashed border-slate-300 rounded-2xl text-slate-500 text-xs font-semibold">
@@ -3891,7 +3935,6 @@
                                 const isAlreadyInput = (Number(cv.produksiKg) || 0) > 0 || (Number(cv.produksiKpl) || 0) > 0 || (Number(cv.kirimKg) || 0) > 0 || (Number(cv.kirimKpl) || 0) > 0 || /libur/i.test(String(cv.ket || '').trim());
                                 return `
                                 <div class="${isAlreadyInput ? 'bg-emerald-50/80 border-emerald-400 hover:bg-emerald-50 shadow-emerald-100' : 'bg-slate-50/90 hover:bg-white border-slate-200 hover:border-blue-300'} border rounded-2xl p-3.5 shadow-sm transition space-y-2.5">
-                                    <!-- Header Kartu PJP -->
                                     <div class="flex items-start justify-between gap-2 pb-2 border-b ${isAlreadyInput ? 'border-emerald-200/90' : 'border-slate-200/80'}">
                                         <div class="flex items-center gap-2 min-w-0">
                                             <span class="w-6 h-6 rounded-lg ${isAlreadyInput ? 'bg-emerald-600' : 'bg-[#162238]'} text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">${originalIdx + 1}</span>
@@ -3903,7 +3946,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Baris 1: Unit Operasi & Stop -->
                                     <div class="grid grid-cols-2 gap-2 text-[11px]">
                                         <div>
                                             <label class="block font-bold text-emerald-700 mb-0.5">Operasi (OPR)</label>
@@ -3915,7 +3957,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Baris 2: Produksi Harian -->
                                     <div class="bg-blue-50/70 p-2 rounded-xl border border-blue-200/70 space-y-1">
                                         <div class="text-[10px] font-extrabold uppercase tracking-wider text-blue-800">Produksi Harian</div>
                                         <div class="grid grid-cols-2 gap-2 text-[11px]">
@@ -3930,7 +3971,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Baris 3: Kirim Loby -->
                                     <div class="bg-amber-50/70 p-2 rounded-xl border border-amber-200/70 space-y-1">
                                         <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Kirim Loby</div>
                                         <div class="grid grid-cols-2 gap-2 text-[11px]">
@@ -3945,7 +3985,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Baris 4: Keterangan dengan Pilihan Cepat -->
                                     <div class="relative text-[11px]">
                                         <label class="block font-bold text-slate-600 mb-0.5">Keterangan</label>
                                         <input type="text" id="daily-ket-input-${cv.id}" value="${escapeHtmlText(cv.ket)}" onfocus="showDailyKetPopover(${cv.id})" onblur="scheduleHideDailyKetPopover(${cv.id})" onchange="updateDailyCvField(${cv.id}, 'ket', this.value)" placeholder="Lancar / Libur / keterangan..." class="w-full px-2.5 py-1.5 font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
@@ -3963,7 +4002,6 @@
                             }).join('')}
                         </div>
 
-                        <!-- Ringkasan Total Input Harian -->
                         <div class="bg-[#162238] text-white p-3.5 rounded-2xl grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
                             <div class="bg-white/10 rounded-xl p-2">
                                 <div class="text-[10px] text-slate-300 font-semibold">Total Unit</div>
@@ -4322,7 +4360,6 @@
                     ? (Number(cv.produksiKpl) || 0)
                     : (Number(cv.sdProduksiKpl) || 0);
 
-                // Gunakan unit operasi; jika belum terisi pada mode bulanan/tahunan, gunakan total unit terdaftar
                 const effectiveUnits = unitOperasi > 0 ? unitOperasi : unitTotal;
                 const avgKg = effectiveUnits > 0 ? (prodKg / effectiveUnits) : 0;
                 const avgKpl = effectiveUnits > 0 ? (prodKpl / effectiveUnits) : 0;
@@ -4419,7 +4456,6 @@
                     </div>
 
                     <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
-                        <!-- Ringkasan KPI Diagram -->
                         <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
                             <div class="${isDark ? 'bg-[#152036] border-slate-700' : 'bg-blue-50/80 border-blue-200'} p-3.5 rounded-xl border">
                                 <div class="text-[11px] font-bold ${isDark ? 'text-blue-300' : 'text-blue-700'}">Produksi Harian</div>
@@ -4448,7 +4484,6 @@
                             </div>
                         </div>
 
-                        <!-- Grafik Utama & Sekunder -->
                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                             <div class="lg:col-span-2 ${isDark ? 'bg-[#152036] border-slate-700' : 'bg-slate-50 border-slate-200'} p-4 rounded-2xl border flex flex-col">
                                 <div class="mb-2">
@@ -4471,7 +4506,6 @@
                             </div>
                         </div>
 
-                        <!-- Grafik Perbandingan Produksi Rata-rata per PIP tiap PJP -->
                         <div id="diagramAvgPipSection" class="${isDark ? 'bg-[#152036] border-slate-700' : 'bg-slate-50 border-slate-200'} p-4 rounded-2xl border space-y-3">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                 <div>
@@ -4527,7 +4561,6 @@
             const isYearly = tablePeriodMode === 'yearly';
             const isPjpMonthly = tablePeriodMode === 'pjp_monthly';
 
-            // Render Grafik Produksi Rata-rata per PIP tiap PJP (untuk mode Harian, Bulanan, dan Tahunan)
             if (avgPipSection) {
                 avgPipSection.classList.toggle('hidden', isPjpMonthly);
             }
@@ -4753,7 +4786,6 @@
                 return;
             }
 
-            // Mode Harian / Bulanan: Grafik batang perbandingan antar PJP
             const sortedList = [...filteredList].sort((a, b) => {
                 const valA = isKg ? (Number(a.sdProduksiKg) || 0) : (Number(a.sdProduksiKpl) || 0);
                 const valB = isKg ? (Number(b.sdProduksiKg) || 0) : (Number(b.sdProduksiKpl) || 0);
@@ -5319,7 +5351,6 @@
                                     `;
                                 };
 
-                                // Kelompokkan peti berdasarkan wilayah asal PJP
                                 const groups = [];
                                 const assignedPetiIds = new Set();
 
@@ -5344,7 +5375,6 @@
                                     }
                                 });
 
-                                // Peti yang berisi PJP namun belum terikat ke salah satu wilayah master
                                 const otherAssignedItems = filteredPeti.filter(peti => !assignedPetiIds.has(peti.id) && Boolean(String(peti.namaPjp || '').trim()));
                                 otherAssignedItems.forEach(p => assignedPetiIds.add(p.id));
                                 if (otherAssignedItems.length > 0) {
@@ -5357,7 +5387,6 @@
                                     });
                                 }
 
-                                // Peti kosong / cadangan
                                 const emptyItems = filteredPeti.filter(peti => !assignedPetiIds.has(peti.id));
                                 if (emptyItems.length > 0) {
                                     groups.push({
@@ -5932,8 +5961,8 @@
                                 </h2>
                                 <p class="text-xs text-slate-500">Tempelkan URL Web App deployment dari Google Apps Script agar data di GitHub Pages tersinkron otomatis ke Google Sheets.</p>
                             </div>
-                            <span class="px-3 py-1 rounded-full text-xs font-bold self-start ${isGoogleAppsScriptEnv() ? 'bg-blue-100 text-blue-700' : (hasExternalGasApi() ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600')}">
-                                ${isGoogleAppsScriptEnv() ? 'Mode Internal GAS' : (hasExternalGasApi() ? 'Terhubung API Eksternal' : 'Mode Lokal Browser')}
+                            <span class="px-3 py-1 rounded-full text-xs font-bold self-start ${(typeof isGoogleAppsScriptEnv === 'function' && isGoogleAppsScriptEnv()) ? 'bg-blue-100 text-blue-700' : ((typeof hasExternalGasApi === 'function' ? hasExternalGasApi() : Boolean(String(gasWebAppUrl || '').trim())) ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600')}">
+                                ${(typeof isGoogleAppsScriptEnv === 'function' && isGoogleAppsScriptEnv()) ? 'Mode Internal GAS' : ((typeof hasExternalGasApi === 'function' ? hasExternalGasApi() : Boolean(String(gasWebAppUrl || '').trim())) ? 'Terhubung API Eksternal' : 'Mode Lokal Browser')}
                             </span>
                         </div>
                         <div class="flex flex-col sm:flex-row gap-2">
