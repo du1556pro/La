@@ -792,7 +792,7 @@
             tr { page-break-inside: avoid; }
         }
     </style>
-<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+</head>
 <body class="bg-[#dce2ec] text-slate-800 min-h-screen flex flex-col">
 
     <!-- Kontainer Utama Aplikasi -->
@@ -1891,12 +1891,53 @@
             if (!el) return;
             const rawDigits = String(el.value || '').replace(/\D/g, '');
             if (!rawDigits) {
-                el.value = '0';
+                el.value = '';
                 return;
             }
             const parsed = parseInt(rawDigits, 10) || 0;
             el.value = parsed.toLocaleString('id-ID');
         }
+
+        function isNumericInputClearable(el) {
+            if (!el || el.tagName !== 'INPUT' || el.readOnly || el.disabled) return false;
+            if (el.id === 'shpTxJumlahKpl') return false;
+            return el.type === 'number' || el.getAttribute('inputmode') === 'numeric';
+        }
+
+        document.addEventListener('focusin', function (e) {
+            const el = e.target;
+            if (!isNumericInputClearable(el)) return;
+            const trimmed = String(el.value || '').trim();
+            if (trimmed === '0') {
+                el.dataset.wasZeroOnFocus = '1';
+                el.value = '';
+            } else {
+                delete el.dataset.wasZeroOnFocus;
+            }
+        });
+
+        document.addEventListener('change', function (e) {
+            const el = e.target;
+            if (!isNumericInputClearable(el)) return;
+            if (String(el.value || '').trim() === '') {
+                el.value = '0';
+                if (el.dataset.wasZeroOnFocus === '1') {
+                    delete el.dataset.wasZeroOnFocus;
+                    e.stopImmediatePropagation();
+                }
+            } else {
+                delete el.dataset.wasZeroOnFocus;
+            }
+        }, true);
+
+        document.addEventListener('blur', function (e) {
+            const el = e.target;
+            if (!isNumericInputClearable(el)) return;
+            if (String(el.value || '').trim() === '') {
+                el.value = '0';
+            }
+            delete el.dataset.wasZeroOnFocus;
+        }, true);
 
         function getCurrentRealtimeDateIndonesia() {
             const now = new Date();
