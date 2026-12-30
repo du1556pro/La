@@ -866,7 +866,7 @@
                         <input type="text" id="editCvSpkpMasa" required class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
                     </div>
                 </div>
-                <div class="grid grid-cols-3 gap-3 bg-slate-50 p-3 rounded-xl">
+                <div id="cvModalUnitSection" class="grid grid-cols-3 gap-3 bg-slate-50 p-3 rounded-xl">
                     <div>
                         <label class="block font-semibold text-slate-700 mb-1">Total Unit PIP</label>
                         <input type="number" inputmode="numeric" pattern="[0-9]*" min="0" id="editCvPonton" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5">
@@ -880,7 +880,7 @@
                         <input type="number" inputmode="numeric" pattern="[0-9]*" min="0" id="editCvStop" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5">
                     </div>
                 </div>
-                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                <div id="cvModalMetricsSection" class="grid grid-cols-2 sm:grid-cols-5 gap-3">
                     <div>
                         <label class="block font-semibold text-slate-700 mb-1">Prod Harian (Kg)</label>
                         <input type="number" inputmode="numeric" pattern="[0-9]*" min="0" id="editCvProdKg" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5">
@@ -922,7 +922,7 @@
                         <input type="number" inputmode="numeric" pattern="[0-9]*" min="0" id="editCvStockKpl" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5">
                     </div>
                 </div>
-                <div>
+                <div id="cvModalKetSection">
                     <label class="block font-semibold text-slate-700 mb-1">Keterangan</label>
                     <div class="relative">
                         <input type="text" id="editCvKet" required onfocus="toggleModalKetCard(true)" onblur="scheduleModalKetCardHide()" oninput="syncModalKetPreset()" placeholder="Klik untuk pilih kartu (Lancar / Libur) atau ketik manual..." class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
@@ -939,7 +939,7 @@
                 </div>
             </div>
         </div>
-        <div class="flex items-center gap-2 bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-200">
+        <div id="cvModalArchiveSection" class="flex items-center gap-2 bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-200">
             <input type="checkbox" id="editCvArchived" class="w-4 h-4 rounded text-amber-600 focus:ring-amber-500">
             <label for="editCvArchived" class="font-semibold text-slate-700 cursor-pointer select-none">
                 Arsipkan PJP (sembunyikan dari halaman Input Laporan Harian & Rekap Laporan)
@@ -2809,6 +2809,16 @@
             const archivedEl = document.getElementById('editCvArchived');
             if (archivedEl) archivedEl.checked = Boolean(cv && cv.isArchived);
 
+            const isAdmin = isCurrentUserAdmin();
+            ['cvModalUnitSection', 'cvModalMetricsSection', 'cvModalKetSection', 'cvModalArchiveSection'].forEach(sectionId => {
+                const secEl = document.getElementById(sectionId);
+                if (secEl) secEl.classList.toggle('hidden', !isAdmin);
+            });
+            ['editCvPonton', 'editCvOperasi', 'editCvStop', 'editCvProdKg', 'editCvProdKpl', 'editCvSdKg', 'editCvSdKpl', 'editCvKirimKg', 'editCvKirimKpl', 'editCvSdKirimKg', 'editCvSdKirimKpl', 'editCvStockKg', 'editCvStockKpl', 'editCvKet'].forEach(fieldId => {
+                const fEl = document.getElementById(fieldId);
+                if (fEl) fEl.required = isAdmin;
+            });
+
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
@@ -2821,6 +2831,7 @@
 
         function saveCvForm(e) {
             e.preventDefault();
+            const isAdmin = isCurrentUserAdmin();
             const idRaw = document.getElementById('editCvId').value;
             const prevCv = idRaw ? (appData.cvList || []).find(c => c.id === Number(idRaw)) : null;
             const prevNameUpper = prevCv ? String(prevCv.name || '').trim().toUpperCase() : '';
@@ -2831,21 +2842,21 @@
                 spMasa: document.getElementById('editCvSpMasa').value.trim(),
                 spkp: document.getElementById('editCvSpkp').value.trim(),
                 spkpMasa: document.getElementById('editCvSpkpMasa').value.trim(),
-                ponton: Math.max(0, parseInt(document.getElementById('editCvPonton').value, 10) || 0),
-                operasi: Math.max(0, parseInt(document.getElementById('editCvOperasi').value, 10) || 0),
-                stop: Math.max(0, parseInt(document.getElementById('editCvStop').value, 10) || 0),
-                produksiKg: Math.max(0, parseInt(document.getElementById('editCvProdKg').value, 10) || 0),
-                produksiKpl: Math.max(0, parseInt(document.getElementById('editCvProdKpl').value, 10) || 0),
-                sdProduksiKg: Math.max(0, parseInt(document.getElementById('editCvSdKg').value, 10) || 0),
-                sdProduksiKpl: Math.max(0, parseInt(document.getElementById('editCvSdKpl').value, 10) || 0),
-                kirimKg: Math.max(0, parseInt(document.getElementById('editCvKirimKg').value, 10) || 0),
-                kirimKpl: Math.max(0, parseInt(document.getElementById('editCvKirimKpl').value, 10) || 0),
-                sdKirimKg: Math.max(0, parseInt(document.getElementById('editCvSdKirimKg').value, 10) || 0),
-                sdKirimKpl: Math.max(0, parseInt(document.getElementById('editCvSdKirimKpl').value, 10) || 0),
-                stockKg: Math.max(0, parseInt(document.getElementById('editCvStockKg').value, 10) || 0),
-                stockKpl: Math.max(0, parseInt(document.getElementById('editCvStockKpl').value, 10) || 0),
-                ket: document.getElementById('editCvKet').value.trim() || 'Lancar',
-                isArchived: Boolean(document.getElementById('editCvArchived') && document.getElementById('editCvArchived').checked)
+                ponton: isAdmin ? Math.max(0, parseInt(document.getElementById('editCvPonton').value, 10) || 0) : (prevCv ? (Number(prevCv.ponton) || 0) : 0),
+                operasi: isAdmin ? Math.max(0, parseInt(document.getElementById('editCvOperasi').value, 10) || 0) : (prevCv ? (Number(prevCv.operasi) || 0) : 0),
+                stop: isAdmin ? Math.max(0, parseInt(document.getElementById('editCvStop').value, 10) || 0) : (prevCv ? (Number(prevCv.stop) || 0) : 0),
+                produksiKg: isAdmin ? Math.max(0, parseInt(document.getElementById('editCvProdKg').value, 10) || 0) : (prevCv ? (Number(prevCv.produksiKg) || 0) : 0),
+                produksiKpl: isAdmin ? Math.max(0, parseInt(document.getElementById('editCvProdKpl').value, 10) || 0) : (prevCv ? (Number(prevCv.produksiKpl) || 0) : 0),
+                sdProduksiKg: isAdmin ? Math.max(0, parseInt(document.getElementById('editCvSdKg').value, 10) || 0) : (prevCv ? (Number(prevCv.sdProduksiKg) || 0) : 0),
+                sdProduksiKpl: isAdmin ? Math.max(0, parseInt(document.getElementById('editCvSdKpl').value, 10) || 0) : (prevCv ? (Number(prevCv.sdProduksiKpl) || 0) : 0),
+                kirimKg: isAdmin ? Math.max(0, parseInt(document.getElementById('editCvKirimKg').value, 10) || 0) : (prevCv ? (Number(prevCv.kirimKg) || 0) : 0),
+                kirimKpl: isAdmin ? Math.max(0, parseInt(document.getElementById('editCvKirimKpl').value, 10) || 0) : (prevCv ? (Number(prevCv.kirimKpl) || 0) : 0),
+                sdKirimKg: isAdmin ? Math.max(0, parseInt(document.getElementById('editCvSdKirimKg').value, 10) || 0) : (prevCv ? (Number(prevCv.sdKirimKg) || 0) : 0),
+                sdKirimKpl: isAdmin ? Math.max(0, parseInt(document.getElementById('editCvSdKirimKpl').value, 10) || 0) : (prevCv ? (Number(prevCv.sdKirimKpl) || 0) : 0),
+                stockKg: isAdmin ? Math.max(0, parseInt(document.getElementById('editCvStockKg').value, 10) || 0) : (prevCv ? (Number(prevCv.stockKg) || 0) : 0),
+                stockKpl: isAdmin ? Math.max(0, parseInt(document.getElementById('editCvStockKpl').value, 10) || 0) : (prevCv ? (Number(prevCv.stockKpl) || 0) : 0),
+                ket: isAdmin ? (document.getElementById('editCvKet').value.trim() || 'Lancar') : (prevCv ? (prevCv.ket || 'Lancar') : 'Lancar'),
+                isArchived: isAdmin ? Boolean(document.getElementById('editCvArchived') && document.getElementById('editCvArchived').checked) : Boolean(prevCv && prevCv.isArchived)
             };
 
             if (idRaw) {
@@ -6426,7 +6437,9 @@
 
         function renderMasterCvTab() {
             const loc = getActiveLocationInfo();
+            const isAdmin = isCurrentUserAdmin();
             const cvList = appData.cvList || [];
+            const emptyColspan = isAdmin ? 9 : 4;
 
             return `
                 <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80 space-y-4">
@@ -6436,7 +6449,7 @@
                                 <i class="fa-solid fa-database text-blue-600"></i>
                                 <span>Master Data PJP — ${loc.label}</span>
                             </h2>
-                            <p class="text-xs text-slate-500">Kelola daftar Perusahaan Jasa Pertambangan (PJP), No. SP, No. SPKP, jumlah unit, dan saldo awal.</p>
+                            <p class="text-xs text-slate-500">${isAdmin ? 'Kelola daftar Perusahaan Jasa Pertambangan (PJP), No. SP, No. SPKP, jumlah unit, dan saldo awal.' : 'Kelola daftar Perusahaan Jasa Pertambangan (PJP), No. SP, dan No. SPKP.'}</p>
                         </div>
                         <button type="button" onclick="openCvModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5 self-start">
                             <i class="fa-solid fa-plus"></i>
@@ -6448,34 +6461,38 @@
                         <table class="w-full text-xs text-left border-collapse">
                             <thead class="bg-slate-800 text-white uppercase font-semibold">
                                 <tr>
-                                    <th class="py-2.5 px-3 text-center w-10">No</th>
+                                    ${isAdmin ? '<th class="py-2.5 px-3 text-center w-10">No</th>' : ''}
                                     <th class="py-2.5 px-3">Nama PJP</th>
-                                    <th class="py-2.5 px-3 text-center">Status</th>
+                                    ${isAdmin ? '<th class="py-2.5 px-3 text-center">Status</th>' : ''}
                                     <th class="py-2.5 px-3">No. SP & Masa Berlaku</th>
                                     <th class="py-2.5 px-3">No. SPKP & Masa Berlaku</th>
-                                    <th class="py-2.5 px-3 text-center">Unit</th>
-                                    <th class="py-2.5 px-3 text-right">S/D Prod (Kg)</th>
-                                    <th class="py-2.5 px-3 text-right">Stock Akhir (Kg)</th>
+                                    ${isAdmin ? `
+                                        <th class="py-2.5 px-3 text-center">Unit</th>
+                                        <th class="py-2.5 px-3 text-right">S/D Prod (Kg)</th>
+                                        <th class="py-2.5 px-3 text-right">Stock Akhir (Kg)</th>
+                                    ` : ''}
                                     <th class="py-2.5 px-3 text-center">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-200">
                                 ${cvList.length === 0 ? `
                                     <tr>
-                                        <td colspan="9" class="py-6 text-center text-slate-400">Belum ada data PJP pada wilayah ini.</td>
+                                        <td colspan="${emptyColspan}" class="py-6 text-center text-slate-400">Belum ada data PJP pada wilayah ini.</td>
                                     </tr>
                                 ` : cvList.map((cv, idx) => `
-                                    <tr class="hover:bg-slate-50 transition leading-tight ${cv.isArchived ? 'bg-slate-100/80 opacity-75' : ''}">
-                                        <td class="py-1.5 px-2.5 text-center font-bold text-slate-500">${idx + 1}</td>
+                                    <tr class="hover:bg-slate-50 transition leading-tight ${isAdmin && cv.isArchived ? 'bg-slate-100/80 opacity-75' : ''}">
+                                        ${isAdmin ? `<td class="py-1.5 px-2.5 text-center font-bold text-slate-500">${idx + 1}</td>` : ''}
                                         <td class="py-1.5 px-2.5 font-bold text-slate-900">
                                             ${escapeHtmlText(cv.name)}
-                                            ${cv.isArchived ? '<div class="text-[10px] font-semibold text-amber-700 mt-0.5">Disembunyikan dari Input & Rekap</div>' : ''}
+                                            ${isAdmin && cv.isArchived ? '<div class="text-[10px] font-semibold text-amber-700 mt-0.5">Disembunyikan dari Input & Rekap</div>' : ''}
                                         </td>
-                                        <td class="py-1.5 px-2.5 text-center">
-                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${cv.isArchived ? 'bg-amber-100 text-amber-800 border border-amber-300' : 'bg-emerald-100 text-emerald-700 border border-emerald-200'}">
-                                                ${cv.isArchived ? 'Arsip' : 'Aktif'}
-                                            </span>
-                                        </td>
+                                        ${isAdmin ? `
+                                            <td class="py-1.5 px-2.5 text-center">
+                                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${cv.isArchived ? 'bg-amber-100 text-amber-800 border border-amber-300' : 'bg-emerald-100 text-emerald-700 border border-emerald-200'}">
+                                                    ${cv.isArchived ? 'Arsip' : 'Aktif'}
+                                                </span>
+                                            </td>
+                                        ` : ''}
                                         <td class="py-1.5 px-2.5">
                                             <div class="font-semibold text-slate-800">${escapeHtmlText(cv.sp)}</div>
                                             <div class="text-[10.5px] text-slate-500">${escapeHtmlText(cv.spMasa)}</div>
@@ -6484,9 +6501,11 @@
                                             <div class="font-semibold text-slate-800">${escapeHtmlText(cv.spkp)}</div>
                                             <div class="text-[10.5px] text-slate-500">${escapeHtmlText(cv.spkpMasa)}</div>
                                         </td>
-                                        <td class="py-1.5 px-2.5 text-center font-bold text-slate-700">${formatNumber(cv.ponton)}</td>
-                                        <td class="py-1.5 px-2.5 text-right font-bold text-indigo-700">${formatNumber(cv.sdProduksiKg)}</td>
-                                        <td class="py-1.5 px-2.5 text-right font-bold text-emerald-700">${formatNumber(cv.stockKg)}</td>
+                                        ${isAdmin ? `
+                                            <td class="py-1.5 px-2.5 text-center font-bold text-slate-700">${formatNumber(cv.ponton)}</td>
+                                            <td class="py-1.5 px-2.5 text-right font-bold text-indigo-700">${formatNumber(cv.sdProduksiKg)}</td>
+                                            <td class="py-1.5 px-2.5 text-right font-bold text-emerald-700">${formatNumber(cv.stockKg)}</td>
+                                        ` : ''}
                                         <td class="py-1.5 px-2.5 text-center">
                                             <div class="inline-flex items-center gap-1">
                                                 <button type="button" onclick="toggleCvArchive(${cv.id})" title="${cv.isArchived ? 'Aktifkan Kembali PJP' : 'Arsipkan & Sembunyikan PJP'}" class="w-7 h-7 rounded-lg ${cv.isArchived ? 'bg-emerald-50 hover:bg-emerald-600 text-emerald-600' : 'bg-amber-50 hover:bg-amber-500 text-amber-600'} hover:text-white flex items-center justify-center transition">
