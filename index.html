@@ -792,7 +792,7 @@
             tr { page-break-inside: avoid; }
         }
     </style>
-</head>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body class="bg-[#dce2ec] text-slate-800 min-h-screen flex flex-col">
 
     <!-- Kontainer Utama Aplikasi -->
@@ -1395,10 +1395,17 @@
 
         // ==================== SINKRONISASI GOOGLE APPS SCRIPT (GAS & GITHUB PAGES) ====================
         const GAS_WEBAPP_URL_KEY = 'pip_gas_webapp_url';
-        const DEFAULT_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzUvqm9VjBP3UdoCMDJTkmysfhmsCO-bCmSRM3qconThIqursse0-W_QvPGLVLvHqNO/exec';
+        const PREVIOUS_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzUvqm9VjBP3UdoCMDJTkmysfhmsCO-bCmSRM3qconThIqursse0-W_QvPGLVLvHqNO/exec';
+        const DEFAULT_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzGXuUNJSjgfFB_ti2tSmyQjM_ni4n-wmq_AqYaDQwxO_lw2hLhS_5Ze8PbJAPmqEus/exec';
         let gasWebAppUrl = DEFAULT_GAS_WEBAPP_URL;
         try {
-            gasWebAppUrl = localStorage.getItem(GAS_WEBAPP_URL_KEY) || DEFAULT_GAS_WEBAPP_URL;
+            const savedGasUrl = localStorage.getItem(GAS_WEBAPP_URL_KEY);
+            if (!savedGasUrl || savedGasUrl === PREVIOUS_GAS_WEBAPP_URL) {
+                gasWebAppUrl = DEFAULT_GAS_WEBAPP_URL;
+                localStorage.setItem(GAS_WEBAPP_URL_KEY, DEFAULT_GAS_WEBAPP_URL);
+            } else {
+                gasWebAppUrl = savedGasUrl;
+            }
         } catch (e) {
             gasWebAppUrl = DEFAULT_GAS_WEBAPP_URL;
         }
