@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aplikasi Laporan Produksi Harian PIP & Tambang Darat</title>
+    <title>Aplikasi Laporan Produaksi Harian PIP & Tambang Darat</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -147,9 +147,43 @@
             border-color: #22304a !important;
             color: #f1f5f9;
         }
+        html.dark .bg-white\/70,
         html.dark .bg-white\/80,
         html.dark .bg-white\/90 {
             background-color: rgba(16, 24, 41, 0.92) !important;
+            border-color: #24344f !important;
+        }
+        html.dark .bg-slate-50,
+        html.dark .bg-slate-50\/60,
+        html.dark .bg-slate-50\/70,
+        html.dark .bg-slate-50\/80,
+        html.dark .bg-slate-50\/90 {
+            background-color: #152036 !important;
+            border-color: #2a3d5e !important;
+        }
+        html.dark .bg-slate-100,
+        html.dark .bg-slate-100\/70,
+        html.dark .bg-slate-100\/80 {
+            background-color: #19253d !important;
+            color: #e2e8f0;
+        }
+        html.dark .bg-slate-200 {
+            background-color: #22314f !important;
+            color: #e2e8f0;
+        }
+        /* Hover halus untuk kartu PJP & tombol di mode gelap agar tidak menyilaukan putih */
+        html.dark .hover\:bg-white:hover,
+        html.dark .hover\:bg-white\/80:hover {
+            background-color: #1c2a44 !important;
+        }
+        html.dark .hover\:bg-emerald-50:hover {
+            background-color: rgba(6, 95, 70, 0.34) !important;
+        }
+        html.dark .hover\:bg-blue-50:hover {
+            background-color: rgba(30, 58, 138, 0.34) !important;
+        }
+        html.dark .hover\:bg-slate-50:hover {
+            background-color: #1b2942 !important;
         }
         html.dark .bg-slate-50,
         html.dark .bg-slate-50\/60,
@@ -195,6 +229,286 @@
         }
         html.dark tbody tr.bg-blue-50\/40 {
             background-color: rgba(30, 58, 138, 0.22) !important;
+        }
+
+        /* ==================== HARMONISASI WARNA TEKS, INPUT & BORDER TEMA GELAP (TIDAK SILAU) ==================== */
+        html.dark .text-slate-900,
+        html.dark .text-slate-800 {
+            color: #e2e8f0 !important;
+        }
+        html.dark .text-slate-700 {
+            color: #cbd5e1 !important;
+        }
+        html.dark .text-slate-600 {
+            color: #94a3b8 !important;
+        }
+        html.dark .text-slate-500 {
+            color: #94a3b8 !important;
+        }
+        html.dark .text-slate-400 {
+            color: #7e90a8 !important;
+        }
+        html.dark .text-blue-600,
+        html.dark .text-blue-700,
+        html.dark .text-blue-800,
+        html.dark .text-blue-900 {
+            color: #93c5fd !important;
+        }
+        html.dark .text-indigo-600,
+        html.dark .text-indigo-700,
+        html.dark .text-indigo-800,
+        html.dark .text-indigo-900 {
+            color: #a5b4fc !important;
+        }
+        html.dark .text-emerald-600,
+        html.dark .text-emerald-700,
+        html.dark .text-emerald-800,
+        html.dark .text-emerald-900 {
+            color: #6ee7b7 !important;
+        }
+        html.dark .text-teal-600,
+        html.dark .text-teal-700,
+        html.dark .text-teal-800,
+        html.dark .text-teal-900 {
+            color: #5eead4 !important;
+        }
+        html.dark .text-amber-600,
+        html.dark .text-amber-700,
+        html.dark .text-amber-800,
+        html.dark .text-amber-900 {
+            color: #fcd34d !important;
+        }
+        html.dark .text-rose-500,
+        html.dark .text-rose-600,
+        html.dark .text-rose-700 {
+            color: #fda4af !important;
+        }
+        html.dark .text-cyan-600,
+        html.dark .text-cyan-700 {
+            color: #67e8f9 !important;
+        }
+        html.dark .text-blue-700,
+        html.dark .text-blue-800,
+        html.dark .text-blue-900 {
+            color: #93c5fd !important;
+        }
+        html.dark .text-indigo-700,
+        html.dark .text-indigo-800,
+        html.dark .text-indigo-900 {
+            color: #a5b4fc !important;
+        }
+        html.dark .text-emerald-700,
+        html.dark .text-emerald-800,
+        html.dark .text-emerald-900 {
+            color: #6ee7b7 !important;
+        }
+        html.dark .text-teal-700,
+        html.dark .text-teal-800,
+        html.dark .text-teal-900 {
+            color: #5eead4 !important;
+        }
+        html.dark .text-amber-700,
+        html.dark .text-amber-800,
+        html.dark .text-amber-900 {
+            color: #fcd34d !important;
+        }
+        html.dark .text-rose-600,
+        html.dark .text-rose-700 {
+            color: #fda4af !important;
+        }
+
+        /* Latar lembut untuk kartu warna pastel di mode gelap agar tidak menyilaukan */
+        html.dark .bg-blue-50,
+        html.dark .bg-blue-50\/70,
+        html.dark .bg-blue-50\/40,
+        html.dark .bg-blue-50\/20 {
+            background-color: rgba(30, 58, 138, 0.24) !important;
+            border-color: rgba(59, 130, 246, 0.35) !important;
+        }
+        html.dark .bg-indigo-50,
+        html.dark .bg-indigo-50\/50,
+        html.dark .bg-indigo-50\/80 {
+            background-color: rgba(49, 46, 129, 0.26) !important;
+            border-color: rgba(99, 102, 241, 0.35) !important;
+        }
+        html.dark .bg-emerald-50,
+        html.dark .bg-emerald-50\/40,
+        html.dark .bg-emerald-50\/80 {
+            background-color: rgba(6, 78, 59, 0.32) !important;
+            border-color: rgba(16, 185, 129, 0.42) !important;
+        }
+        html.dark .border-emerald-400 {
+            border-color: rgba(16, 185, 129, 0.55) !important;
+            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.15) !important;
+        }
+        html.dark .border-emerald-200,
+        html.dark .border-emerald-200\/90,
+        html.dark .border-emerald-200\/80 {
+            border-color: rgba(16, 185, 129, 0.3) !important;
+        }
+        html.dark .bg-teal-50,
+        html.dark .bg-teal-50\/70,
+        html.dark .bg-teal-50\/80 {
+            background-color: rgba(19, 78, 74, 0.28) !important;
+            border-color: rgba(20, 184, 166, 0.35) !important;
+        }
+        html.dark .bg-amber-50,
+        html.dark .bg-amber-50\/60,
+        html.dark .bg-amber-50\/70,
+        html.dark .bg-amber-50\/90 {
+            background-color: rgba(120, 53, 15, 0.26) !important;
+            border-color: rgba(245, 158, 11, 0.38) !important;
+        }
+        html.dark .bg-indigo-50,
+        html.dark .bg-indigo-50\/50,
+        html.dark .bg-indigo-50\/80 {
+            background-color: rgba(49, 46, 129, 0.24) !important;
+            border-color: rgba(99, 102, 241, 0.28) !important;
+        }
+        html.dark .bg-emerald-50,
+        html.dark .bg-emerald-50\/40,
+        html.dark .bg-emerald-50\/80 {
+            background-color: rgba(6, 78, 59, 0.26) !important;
+            border-color: rgba(16, 185, 129, 0.28) !important;
+        }
+        html.dark .bg-teal-50,
+        html.dark .bg-teal-50\/70,
+        html.dark .bg-teal-50\/80 {
+            background-color: rgba(19, 78, 74, 0.26) !important;
+            border-color: rgba(20, 184, 166, 0.28) !important;
+        }
+        html.dark .bg-amber-50,
+        html.dark .bg-amber-50\/70,
+        html.dark .bg-amber-50\/90 {
+            background-color: rgba(120, 53, 15, 0.24) !important;
+            border-color: rgba(245, 158, 11, 0.32) !important;
+        }
+
+        /* Badge pastel di mode gelap */
+        html.dark .bg-blue-100,
+        html.dark .bg-blue-100\/70 {
+            background-color: rgba(30, 64, 175, 0.38) !important;
+            color: #bfdbfe !important;
+        }
+        html.dark .bg-indigo-100,
+        html.dark .bg-indigo-100\/80 {
+            background-color: rgba(55, 48, 163, 0.38) !important;
+            color: #c7d2fe !important;
+        }
+        html.dark .bg-emerald-100 {
+            background-color: rgba(6, 95, 70, 0.42) !important;
+            color: #a7f3d0 !important;
+        }
+        html.dark .bg-amber-100,
+        html.dark .bg-amber-100\/80 {
+            background-color: rgba(146, 64, 14, 0.42) !important;
+            color: #fde68a !important;
+        }
+        html.dark .bg-rose-100 {
+            background-color: rgba(159, 18, 57, 0.4) !important;
+            color: #fecdd3 !important;
+        }
+
+        /* Garis batas (border) dan tabel lebih halus & menyatu */
+        html.dark .border-slate-100,
+        html.dark .border-slate-200,
+        html.dark .border-slate-200\/80,
+        html.dark .border-slate-200\/90,
+        html.dark .border-slate-300 {
+            border-color: #24344f !important;
+        }
+        html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+            border-color: #1f2e47 !important;
+        }
+        html.dark tbody tr:hover {
+            background-color: rgba(51, 65, 85, 0.28) !important;
+        }
+        html.dark tfoot.bg-slate-100,
+        html.dark tfoot td {
+            background-color: #152136 !important;
+            color: #e2e8f0 !important;
+            border-color: #2b3e5e !important;
+        }
+
+        /* Form Input, Select & Textarea nyaman di mata */
+        html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="date"]),
+        html.dark select,
+        html.dark textarea {
+            background-color: #0d1526 !important;
+            border-color: #33486b !important;
+            color: #f1f5f9 !important;
+        }
+        html.dark input[type="date"] {
+            color-scheme: dark;
+        }
+        html.dark .calendar-btn-box {
+            background-color: #162238 !important;
+            border-color: #33486b !important;
+            color: #cbd5e1 !important;
+        }
+        html.dark .calendar-btn-box:hover {
+            background-color: #2563eb !important;
+            color: #ffffff !important;
+        }
+        html.dark input::placeholder,
+        html.dark textarea::placeholder {
+            color: #7e90a8 !important;
+        }
+        html.dark input:focus,
+        html.dark select:focus,
+        html.dark textarea:focus {
+            border-color: #60a5fa !important;
+            background-color: #111c33 !important;
+        }
+        html.dark nav.bg-slate-200\/70,
+        html.dark .bg-slate-200\/70 {
+            background-color: #111b2e !important;
+            border-color: #2a3d5d !important;
+        }
+        html.dark nav button.text-slate-700 {
+            color: #cbd5e1 !important;
+        }
+        html.dark nav button.text-slate-700:hover {
+            background-color: #1c2a44 !important;
+            color: #f8fafc !important;
+        }
+        html.dark header.app-main-header .header-role-badge {
+            background-color: #1e2f4d !important;
+            color: #93c5fd !important;
+            border-color: #3b598a !important;
+        }
+        html.dark header.app-main-header .header-subtitle,
+        html.dark header.app-main-header .header-subbar-label {
+            color: #94a3b8 !important;
+        }
+        html.dark footer {
+            background-color: #0b1220 !important;
+            border-color: #1e2c44 !important;
+            color: #94a3b8 !important;
+        }
+        html.dark input::placeholder,
+        html.dark textarea::placeholder {
+            color: #64748b !important;
+        }
+        html.dark input:focus,
+        html.dark select:focus,
+        html.dark textarea:focus {
+            border-color: #3b82f6 !important;
+            background-color: #111c33 !important;
+        }
+        html.dark nav.bg-slate-200\/70,
+        html.dark .bg-slate-200\/70 {
+            background-color: #111b2e !important;
+            border-color: #24344f !important;
+        }
+        html.dark nav button.text-slate-700:hover {
+            background-color: #1c2a44 !important;
+            color: #f8fafc !important;
+        }
+        html.dark footer {
+            background-color: #0b1220 !important;
+            border-color: #1e2c44 !important;
+            color: #64748b !important;
         }
 
         /* Memperluas area klik/tap dan kejelasan fokus pada kotak input laporan harian */
@@ -414,7 +728,7 @@
         }
 
         @media print {
-            @page { size: 13in 8.5in; margin: 5mm 6mm 5mm 6mm; }
+            @page { size: 13in 8.5in; margin: 12mm 6mm 3mm 6mm; }
             .no-print { display: none !important; }
             body.printing-rekap-sheet > *:not(#directPrintSheet) {
                 display: none !important;
@@ -618,14 +932,20 @@
                                 <button type="button" onclick="toggleModalKetCard(false)" class="text-slate-400 hover:text-slate-700 font-bold">&times;</button>
                             </div>
                             <div class="flex flex-wrap gap-1.5">
-                                <button type="button" onclick="applyPresetKetToModal('Lancar'); toggleModalKetCard(false);" class="px-3 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-600 text-emerald-800 hover:text-white font-bold text-[11px] transition">Lancar</button>
-                                <button type="button" onclick="applyPresetKetToModal('Libur'); toggleModalKetCard(false);" class="px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 text-amber-800 hover:text-white font-bold text-[11px] transition">Libur</button>
-                                <button type="button" onclick="focusManualKetModal()" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-blue-600 text-slate-700 hover:text-white font-bold text-[11px] transition">Ketik Manual</button>
-                            </div>
-                        </div>
+                        <button type="button" onclick="applyPresetKetToModal('Lancar'); toggleModalKetCard(false);" class="px-3 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-600 text-emerald-800 hover:text-white font-bold text-[11px] transition">Lancar</button>
+                        <button type="button" onclick="applyPresetKetToModal('Libur'); toggleModalKetCard(false);" class="px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 text-amber-800 hover:text-white font-bold text-[11px] transition">Libur</button>
+                        <button type="button" onclick="focusManualKetModal()" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-blue-600 text-slate-700 hover:text-white font-bold text-[11px] transition">Ketik Manual</button>
                     </div>
                 </div>
-                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+            </div>
+        </div>
+        <div class="flex items-center gap-2 bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-200">
+            <input type="checkbox" id="editCvArchived" class="w-4 h-4 rounded text-amber-600 focus:ring-amber-500">
+            <label for="editCvArchived" class="font-semibold text-slate-700 cursor-pointer select-none">
+                Arsipkan PJP (sembunyikan dari halaman Input Laporan Harian & Rekap Laporan)
+            </label>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
                     <button type="button" onclick="closeCvModal()" class="px-4 py-2 bg-slate-200 text-slate-700 rounded-xl font-semibold hover:bg-slate-300 transition">Batal</button>
                     <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition">Simpan Data</button>
                 </div>
@@ -646,7 +966,7 @@
             }
         }
 
-        const STORAGE_KEY_MULTI = 'pip_laporan_data_v20261201';
+        const STORAGE_KEY_MULTI = 'pip_laporan_data_v20261229';
 
         // Daftar unit/lokasi Laporan Produksi bawaan (dapat ditambah/diedit/dihapus oleh Admin)
         const DEFAULT_REPORT_LOCATIONS = [
@@ -1075,7 +1395,7 @@
 
         // ==================== SINKRONISASI GOOGLE APPS SCRIPT (GAS & GITHUB PAGES) ====================
         const GAS_WEBAPP_URL_KEY = 'pip_gas_webapp_url';
-        const DEFAULT_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzo6JtYfZM0tyq9S8wbN8WJ-yoqQ-oIvuNcCVYlEmdiLfpUQF-o36xzgbuQ3rhxBQtE/exec';
+        const DEFAULT_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzUvqm9VjBP3UdoCMDJTkmysfhmsCO-bCmSRM3qconThIqursse0-W_QvPGLVLvHqNO/exec';
         let gasWebAppUrl = DEFAULT_GAS_WEBAPP_URL;
         try {
             gasWebAppUrl = localStorage.getItem(GAS_WEBAPP_URL_KEY) || DEFAULT_GAS_WEBAPP_URL;
@@ -2161,10 +2481,10 @@
             const loc = getActiveLocationInfo();
             showModal(
                 "Set Semua PJP Libur?",
-                `Ubah status seluruh PJP di ${loc.label} untuk tanggal ${appData.metadata.tanggal} menjadi:\n• Operasi: 0\n• Stop: Sesuai Total Unit\n• Produksi Harian: 0 Kg / 0 Kpl\n• Keterangan: Libur`,
+                `Ubah status seluruh PJP aktif di ${loc.label} untuk tanggal ${appData.metadata.tanggal} menjadi:\n• Operasi: 0\n• Stop: Sesuai Total Unit\n• Produksi Harian: 0 Kg / 0 Kpl\n• Keterangan: Libur`,
                 '<i class="fa-solid fa-umbrella-beach text-amber-500"></i>',
                 () => {
-                    (appData.cvList || []).forEach(cv => {
+                    (appData.cvList || []).filter(cv => !cv.isArchived).forEach(cv => {
                         const prevProdKg = Number(cv.produksiKg) || 0;
                         const prevProdKpl = Number(cv.produksiKpl) || 0;
                         cv.operasi = 0;
@@ -2192,7 +2512,7 @@
                 savedAt: new Date().toLocaleString('id-ID'),
                 savedBy: currentUser ? currentUser.username : 'Petugas',
                 metadata: deepCloneSafe(appData.metadata, {}),
-                cvList: deepCloneSafe(appData.cvList, []),
+                cvList: deepCloneSafe((appData.cvList || []).filter(cv => !cv.isArchived), []),
                 activeRegu: appData.pengawasan ? appData.pengawasan.activeRegu : 'Waspip Regu A'
             };
 
@@ -2438,6 +2758,8 @@
             document.getElementById('editCvStockKg').value = cv ? cv.stockKg : 0;
             document.getElementById('editCvStockKpl').value = cv ? cv.stockKpl : 0;
             document.getElementById('editCvKet').value = cv ? cv.ket : 'Lancar';
+            const archivedEl = document.getElementById('editCvArchived');
+            if (archivedEl) archivedEl.checked = Boolean(cv && cv.isArchived);
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -2474,7 +2796,8 @@
                 sdKirimKpl: Math.max(0, parseInt(document.getElementById('editCvSdKirimKpl').value, 10) || 0),
                 stockKg: Math.max(0, parseInt(document.getElementById('editCvStockKg').value, 10) || 0),
                 stockKpl: Math.max(0, parseInt(document.getElementById('editCvStockKpl').value, 10) || 0),
-                ket: document.getElementById('editCvKet').value.trim() || 'Lancar'
+                ket: document.getElementById('editCvKet').value.trim() || 'Lancar',
+                isArchived: Boolean(document.getElementById('editCvArchived') && document.getElementById('editCvArchived').checked)
             };
 
             if (idRaw) {
@@ -2482,26 +2805,106 @@
                 if (idx !== -1) appData.cvList[idx] = payload;
 
                 if (Array.isArray(appData.history)) {
+                    // Urutkan laporan terbaru untuk menentukan laporan terakhir yang ikut disinkronkan angkanya
+                    const sortedHistDates = [...appData.history]
+                        .filter(h => h && h.metadata && h.metadata.tanggal)
+                        .sort((a, b) => parseDateSortKey(b.metadata.tanggal).localeCompare(parseDateSortKey(a.metadata.tanggal)));
+                    const latestHistoryDate = sortedHistDates[0] ? String(sortedHistDates[0].metadata.tanggal).trim() : '';
+                    const loc = getActiveLocationInfo();
+
                     appData.history.forEach(histEntry => {
                         if (!histEntry || !Array.isArray(histEntry.cvList)) return;
+                        const isLatestEntry = latestHistoryDate && histEntry.metadata && String(histEntry.metadata.tanggal || '').trim() === latestHistoryDate;
+                        let entryUpdated = false;
+
                         histEntry.cvList.forEach(histCv => {
                             if (!histCv) return;
                             const isSameId = histCv.id && histCv.id === payload.id;
                             const histNameUpper = String(histCv.name || '').trim().toUpperCase();
                             const isSameName = (prevNameUpper && histNameUpper === prevNameUpper) || histNameUpper === payload.name;
                             if (isSameId || isSameName) {
+                                // Sinkronkan identitas & legalitas ke seluruh riwayat rekap
+                                histCv.id = payload.id;
                                 histCv.name = payload.name;
                                 histCv.sp = payload.sp;
                                 histCv.spMasa = payload.spMasa;
                                 histCv.spkp = payload.spkp;
                                 histCv.spkpMasa = payload.spkpMasa;
+
+                                // Sinkronkan angka operasional & saldo ke laporan rekap terbaru
+                                if (isLatestEntry) {
+                                    histCv.ponton = payload.ponton;
+                                    histCv.operasi = payload.operasi;
+                                    histCv.stop = payload.stop;
+                                    histCv.produksiKg = payload.produksiKg;
+                                    histCv.produksiKpl = payload.produksiKpl;
+                                    histCv.sdProduksiKg = payload.sdProduksiKg;
+                                    histCv.sdProduksiKpl = payload.sdProduksiKpl;
+                                    histCv.kirimKg = payload.kirimKg;
+                                    histCv.kirimKpl = payload.kirimKpl;
+                                    histCv.sdKirimKg = payload.sdKirimKg;
+                                    histCv.sdKirimKpl = payload.sdKirimKpl;
+                                    histCv.stockKg = payload.stockKg;
+                                    histCv.stockKpl = payload.stockKpl;
+                                    histCv.ket = payload.ket;
+                                }
+                                entryUpdated = true;
                             }
                         });
+
+                        // Kirim pembaruan laporan terbaru ke sheet LOG_LAPORAN di database
+                        if (entryUpdated && isLatestEntry) {
+                            syncArchiveToAppsScript({
+                                ...histEntry,
+                                locationId: loc.id,
+                                locationLabel: loc.label
+                            });
+                        }
+                    });
+                }
+
+                // Jika nama PJP berubah, perbarui juga penamaan pada peti STP Bukit Kijang
+                if (prevNameUpper && prevNameUpper !== payload.name) {
+                    REPORT_LOCATIONS.forEach(locItem => {
+                        if (locItem.type !== 'STP') return;
+                        const locData = multiStore.locations[locItem.id];
+                        if (locData && locData.stpBukitKijang && Array.isArray(locData.stpBukitKijang.petiList)) {
+                            locData.stpBukitKijang.petiList.forEach(peti => {
+                                if (String(peti.namaPjp || '').trim().toUpperCase() === prevNameUpper) {
+                                    peti.namaPjp = payload.name;
+                                }
+                            });
+                        }
                     });
                 }
             } else {
                 appData.cvList.push(payload);
+
+                // Tambahkan PJP baru ke laporan rekap terbaru agar data input & rekap selalu sinkron
+                if (Array.isArray(appData.history) && appData.history.length > 0) {
+                    const sortedHist = [...appData.history]
+                        .filter(h => h && h.metadata && h.metadata.tanggal && Array.isArray(h.cvList))
+                        .sort((a, b) => parseDateSortKey(b.metadata.tanggal).localeCompare(parseDateSortKey(a.metadata.tanggal)));
+                    const latestEntry = sortedHist[0];
+                    if (latestEntry) {
+                        const alreadyExists = latestEntry.cvList.some(item =>
+                            String(item.name || '').trim().toUpperCase() === payload.name
+                        );
+                        if (!alreadyExists) {
+                            latestEntry.cvList.push(deepCloneSafe(payload, {}));
+                            const loc = getActiveLocationInfo();
+                            syncArchiveToAppsScript({
+                                ...latestEntry,
+                                locationId: loc.id,
+                                locationLabel: loc.label
+                            });
+                        }
+                    }
+                }
             }
+            // Sinkronkan stok peti STP & simpan ke localStorage + Google Sheets database
+            ensureAllPjpAndRegionsHavePeti(false);
+            syncPetiStockFromProductionReports(payload.name);
             closeCvModal();
             saveData();
             render();
@@ -2510,16 +2913,60 @@
         function deleteCv(cvId) {
             const target = (appData.cvList || []).find(c => c.id === cvId);
             if (!target) return;
+            const targetNameUpper = String(target.name || '').trim().toUpperCase();
             showModal(
                 "Hapus Data PJP?",
                 `Hapus "${target.name}" dari daftar PJP wilayah ini?`,
                 '<i class="fa-solid fa-trash-can text-rose-500"></i>',
                 () => {
                     appData.cvList = appData.cvList.filter(c => c.id !== cvId);
+
+                    // Sinkronkan penghapusan ke laporan rekap terbaru & LOG_LAPORAN database
+                    if (Array.isArray(appData.history) && appData.history.length > 0) {
+                        const sortedHist = [...appData.history]
+                            .filter(h => h && h.metadata && h.metadata.tanggal && Array.isArray(h.cvList))
+                            .sort((a, b) => parseDateSortKey(b.metadata.tanggal).localeCompare(parseDateSortKey(a.metadata.tanggal)));
+                        const latestEntry = sortedHist[0];
+                        if (latestEntry) {
+                            const prevLen = latestEntry.cvList.length;
+                            latestEntry.cvList = latestEntry.cvList.filter(item =>
+                                item.id !== cvId && String(item.name || '').trim().toUpperCase() !== targetNameUpper
+                            );
+                            if (latestEntry.cvList.length !== prevLen) {
+                                const loc = getActiveLocationInfo();
+                                syncArchiveToAppsScript({
+                                    ...latestEntry,
+                                    locationId: loc.id,
+                                    locationLabel: loc.label
+                                });
+                            }
+                        }
+                    }
+
+                    syncPetiStockFromProductionReports(targetNameUpper);
                     saveData();
                     render();
                 }
             );
+        }
+
+        function isCvArchivedInMaster(cv) {
+            if (!cv) return false;
+            if (cv.isArchived) return true;
+            const targetName = String(cv.name || '').trim().toUpperCase();
+            const masterMatch = (appData.cvList || []).find(item =>
+                (item.id && cv.id && item.id === cv.id) ||
+                (targetName && String(item.name || '').trim().toUpperCase() === targetName)
+            );
+            return Boolean(masterMatch && masterMatch.isArchived);
+        }
+
+        function toggleCvArchive(cvId) {
+            const target = (appData.cvList || []).find(c => c.id === cvId);
+            if (!target) return;
+            target.isArchived = !target.isArchived;
+            saveData();
+            render();
         }
 
         // ==================== HELPER REKAP TABEL & EXPORT CSV ====================
@@ -2927,6 +3374,7 @@
 
         function filterRekapTableList(list) {
             return (list || []).filter(cv => {
+                if (isCvArchivedInMaster(cv)) return false;
                 if (tableStatusFilter === 'OPERASI' && (Number(cv.operasi) || 0) <= 0) return false;
                 if (tableStatusFilter === 'STOP' && (Number(cv.stop) || 0) <= 0) return false;
                 if (tableStatusFilter === 'PRODUKSI' && (Number(cv.produksiKg) || 0) <= 0) return false;
@@ -3236,15 +3684,14 @@
             pdfWrapper.style.margin = '0 auto';
             pdfWrapper.style.overflow = 'visible';
             pdfWrapper.innerHTML = `<style>${styleText}
-                .table-shell { overflow: visible !important; border-radius: 8px !important; }
-                table { width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; }
+                .table-shell { overflow: visible !important; border-radius: 10px !important; }
+                table { width: 100% !important; table-layout: fixed !important; border-collapse: separate !important; border-spacing: 0 !important; }
                 th, td { word-wrap: break-word !important; overflow-wrap: break-word !important; }
-                .sign-section { page-break-inside: avoid !important; break-inside: avoid !important; }
+                .doc-header, .table-shell, .sign-section { page-break-inside: avoid !important; break-inside: avoid !important; }
             </style>${bodyInnerHtml}`;
 
-            // Hitung tinggi konten agar proporsi tidak terpotong di bawah
             const opt = {
-                margin: [5, 5, 5, 5],
+                margin: [10, 5, 2, 5],
                 filename: `Rekap_Produksi_${loc.label.replace(/\s+/g, '_')}_${periodData.selectedValue || appData.metadata.tanggal}.pdf`,
                 image: { type: 'jpeg', quality: 0.98 },
                 html2canvas: {
@@ -3312,6 +3759,17 @@
                 </colgroup>
             `);
 
+            // Perhitungan tinggi baris & font dinamis agar pas dalam 1 halaman landscape (8.5in x 13in)
+            // tanpa terpotong dan tanpa menyisakan ruang kosong berlebih.
+            const rowCount = Math.max(1, filteredList.length);
+            const targetContentHeightPx = 560; // Estimasi ruang tinggi tabel bersih pada F4 Landscape
+            const dynamicRowHeightPx = Math.max(16, Math.min(34, Math.floor(targetContentHeightPx / (rowCount + 3.2))));
+            const dynamicPadY = rowCount <= 10 ? 6 : (rowCount <= 18 ? 4.5 : (rowCount <= 25 ? 2.8 : (rowCount <= 32 ? 2 : 1.4)));
+            const dynamicFontPx = isYearly
+                ? (rowCount <= 15 ? 9.2 : (rowCount <= 25 ? 8.2 : 7.5))
+                : (rowCount <= 12 ? 11.2 : (rowCount <= 20 ? 10.4 : (rowCount <= 28 ? 9.4 : 8.5)));
+            const dynamicSignMarginBottom = rowCount <= 15 ? 46 : (rowCount <= 25 ? 36 : 26);
+
             const bodyRowsHtml = filteredList.length === 0
                 ? `<tr><td colspan="${emptyColspan}" style="text-align:center;padding:14px;color:#64748b;">Tidak ada data rekap untuk periode/filter ini.</td></tr>`
                 : filteredList.map((cv, idx) => {
@@ -3360,7 +3818,7 @@
                     <meta charset="UTF-8">
                     <title>${escapeHtmlText(reportHeading)} - ${escapeHtmlText(loc.label)}</title>
                     <style>
-                        @page { size: 13in 8.5in; margin: 4mm 5mm 4mm 5mm; }
+                        @page { size: 13in 8.5in; margin: 12mm 5mm 3mm 5mm; }
                         * { box-sizing: border-box; }
                         html, body {
                             width: 100%;
@@ -3450,7 +3908,7 @@
                             border-collapse: separate;
                             border-spacing: 0;
                             table-layout: fixed;
-                            font-size: ${isYearly ? '8px' : '9.4px'};
+                            font-size: ${dynamicFontPx}px;
                             page-break-inside: avoid;
                         }
                         table th, table td {
@@ -3460,12 +3918,15 @@
                         table tr:last-child td { border-bottom: none; }
                         table tr th:first-child, table tr td:first-child { border-left: none; }
                         table tr th:last-child, table tr td:last-child { border-right: none; }
+                        tbody tr {
+                            height: ${dynamicRowHeightPx}px;
+                        }
                         th, td {
-                            padding: ${isYearly ? '3.5px 2.5px' : '4.5px 4px'};
+                            padding: ${dynamicPadY}px ${isYearly ? '2px' : '3.5px'};
                             vertical-align: middle;
                             overflow-wrap: break-word;
                             word-wrap: break-word;
-                            line-height: 1.2;
+                            line-height: 1.12;
                         }
                         thead { display: table-header-group; }
                         tfoot { display: table-footer-group; }
@@ -3476,9 +3937,9 @@
                             font-weight: 700;
                             text-align: center;
                             letter-spacing: 0.2px;
-                            line-height: 1.2;
-                            padding-top: ${isYearly ? '4.5px' : '5.5px'};
-                            padding-bottom: ${isYearly ? '4.5px' : '5.5px'};
+                            line-height: 1.15;
+                            padding-top: ${Math.max(3, dynamicPadY)}px;
+                            padding-bottom: ${Math.max(3, dynamicPadY)}px;
                         }
                         th.sub-unit { background-color: #23324d; }
                         th.sub-blue { background-color: #1e40af; }
@@ -3499,14 +3960,14 @@
                             font-weight: 800;
                             border-top: 2px solid #0f172a;
                             border-bottom: 1.5px solid #0f172a;
-                            padding-top: 3.5px;
-                            padding-bottom: 3.5px;
+                            padding-top: 3px;
+                            padding-bottom: 3px;
                         }
                         .center { text-align: center; }
-                        .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: ${isYearly ? '8px' : '9.2px'}; padding-right: ${isYearly ? '2px' : '4px'} !important; padding-left: ${isYearly ? '2px' : '2.5px'} !important; letter-spacing: 0.1px; }
-                        .pjp-col { text-align: left; white-space: normal; overflow-wrap: break-word; line-height: 1.15; font-size: ${isYearly ? '7.8px' : '9px'}; padding-left: 4px !important; padding-right: 3px !important; }
-                        .spkp-col { text-align: left; font-size: 7.5px; white-space: nowrap; letter-spacing: -0.15px; line-height: 1.1; padding-left: 2.5px !important; padding-right: 2.5px !important; }
-                        .ket-col { text-align: left; white-space: normal; overflow-wrap: break-word; line-height: 1.15; font-size: ${isYearly ? '7.8px' : '8.8px'}; padding-left: 4px !important; padding-right: 3px !important; }
+                        .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-size: ${isYearly ? '9px' : '10.8px'}; padding-right: ${isYearly ? '2px' : '3.5px'} !important; padding-left: ${isYearly ? '1.5px' : '2px'} !important; letter-spacing: 0px; }
+                        .pjp-col { text-align: left; white-space: normal; overflow-wrap: break-word; line-height: 1.05; font-size: ${isYearly ? '8.5px' : '10.2px'}; padding-left: 3.5px !important; padding-right: 2.5px !important; }
+                        .spkp-col { text-align: left; font-size: 8.2px; white-space: nowrap; letter-spacing: -0.2px; line-height: 1.05; padding-left: 2px !important; padding-right: 2px !important; }
+                        .ket-col { text-align: left; white-space: normal; overflow-wrap: break-word; line-height: 1.05; font-size: ${isYearly ? '8.5px' : '9.8px'}; padding-left: 3.5px !important; padding-right: 2.5px !important; }
                         .bold { font-weight: 700; }
                         .blue { color: #1d4ed8; }
                         .indigo { color: #4338ca; }
@@ -3515,7 +3976,7 @@
                         .green { color: #047857; }
                         .red { color: #be123c; }
                         .sign-section {
-                            margin-top: 7px;
+                            margin-top: 5px;
                             display: flex;
                             justify-content: space-between;
                             align-items: flex-start;
@@ -3523,10 +3984,10 @@
                             page-break-inside: avoid;
                         }
                         .sign-note {
-                            font-size: 9.8px;
+                            font-size: 9px;
                             color: #475569;
                             max-width: 48%;
-                            line-height: 1.45;
+                            line-height: 1.3;
                         }
                         .sign-boxes {
                             display: flex;
@@ -3539,28 +4000,23 @@
                             flex: 1;
                             min-width: 210px;
                             max-width: 290px;
-                            font-size: 10px;
+                            font-size: 9.5px;
                         }
                         .sign-role {
                             font-weight: 700;
                             color: #334155;
-                            margin-bottom: 36px;
+                            margin-bottom: ${dynamicSignMarginBottom}px;
                         }
                         .sign-name {
                             font-weight: 800;
                             color: #0f172a;
-                            border-bottom: 1px solid #475569;
-                            padding-bottom: 2px;
-                            display: inline-block;
-                            width: auto;
-                            min-width: 110px;
-                            margin: 0 auto;
+                            text-decoration: underline;
+                            font-size: 10px;
                         }
                         .sign-nik {
-                            font-size: 9.5px;
-                            font-weight: 600;
-                            color: #334155;
-                            margin-top: 2px;
+                            font-size: 8.5px;
+                            color: #475569;
+                            margin-top: 1px;
                         }
                     </style>
                 </head>
@@ -3568,8 +4024,8 @@
                     <div class="doc-header">
                         <div class="doc-header-left">
                             <div class="doc-org">Sistem Pelaporan Pengawasan Produksi</div>
-                            <div class="doc-title">${escapeHtmlText(reportHeading)} — ${escapeHtmlText(loc.label.toUpperCase())}</div>
-                            <div class="doc-subtitle">Wilayah / Area: <strong>${escapeHtmlText(appData.metadata.laut)}</strong> &bull; Kode DU: <strong>DU-${escapeHtmlText(appData.metadata.du)}</strong></div>
+                            <h1 class="doc-title">${escapeHtmlText(reportHeading)} — ${escapeHtmlText(loc.label.toUpperCase())}</h1>
+                            <p class="doc-subtitle">Wilayah / Area: <strong>${escapeHtmlText(appData.metadata.laut)}</strong> &nbsp;|&nbsp; Kode DU: <strong>DU-${escapeHtmlText(appData.metadata.du)}</strong></p>
                         </div>
                         <div class="doc-meta-card">
                             <div class="doc-meta-row">
@@ -3579,6 +4035,10 @@
                             <div class="doc-meta-row">
                                 <span class="doc-meta-label">Jam Operasi:</span>
                                 <span class="doc-meta-val">${escapeHtmlText(appData.metadata.jam)}</span>
+                            </div>
+                            <div class="doc-meta-row">
+                                <span class="doc-meta-label">Dicetak:</span>
+                                <span class="doc-meta-val">${escapeHtmlText(getCurrentRealtimeDateIndonesia())}</span>
                             </div>
                         </div>
                     </div>
@@ -3664,7 +4124,7 @@
                                 <div class="sign-name">${escapeHtmlText((appData.pengawasan && Array.isArray(appData.pengawasan.sectionHead) && appData.pengawasan.sectionHead[0]) || 'Section Head')}</div>
                                 <div class="sign-nik">NIK.20083564</div>
                             </div>
-                            ${!isMonthly ? `
+                            ${!isMonthly && !isPjpMonthly && !isYearly ? `
                             <div class="sign-box">
                                 <div class="sign-role">Korlap Aplus,</div>
                                 <div class="sign-name">${escapeHtmlText(getActiveKorlapAplusName())}</div>
@@ -3825,7 +4285,7 @@
 
                     <div class="relative z-10 w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl border backdrop-blur-xl space-y-6 transition-all ${isDark ? 'bg-[#0f172a]/85 border-slate-700/70 shadow-black/50' : 'bg-white/90 border-white/80 shadow-slate-900/25'}">
                         <div class="flex items-center justify-between">
-                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 via-sky-500 to-cyan-500 text-white flex items-center justify-center text-2xl shadow-lg shadow-sky-500/30 ring-4 ${isDark ? 'ring-sky-400/20' : 'ring-sky-100'}">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 via-blue-500 to-indigo-600 text-white flex items-center justify-center text-2xl shadow-lg shadow-blue-600/30 ring-4 ${isDark ? 'ring-blue-500/15' : 'ring-blue-100'}">
                                 <i class="fa-solid fa-helmet-safety"></i>
                             </div>
                             <button type="button" onclick="toggleThemeMode()" title="Ganti Tema Terang / Gelap" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 ${isDark ? 'border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-slate-200' : 'border-slate-200 bg-white/80 hover:bg-slate-50 text-slate-700 shadow-xs'}">
@@ -3875,7 +4335,7 @@
                     <div class="max-w-7xl mx-auto px-2.5 sm:px-4 py-2 sm:py-3 flex flex-col md:flex-row md:items-center justify-between gap-1.5 sm:gap-2">
                         <div class="flex items-center justify-between gap-2 w-full md:w-auto">
                             <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-                                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-sky-400 to-sky-500 text-white flex items-center justify-center text-sm sm:text-lg shadow-md shadow-sky-500/25 shrink-0">
+                                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-sm sm:text-lg shadow-md shrink-0">
                                     <i class="fa-solid fa-helmet-safety"></i>
                                 </div>
                                 <div class="min-w-0">
@@ -4022,7 +4482,7 @@
         function renderDailyTab() {
             const loc = getActiveLocationInfo();
             const isDarat = loc.type === 'DARAT';
-            const allDailyCvList = appData.cvList || [];
+            const allDailyCvList = (appData.cvList || []).filter(cv => !cv.isArchived);
             const dailyQueryClean = dailyPjpSearchQuery.trim().toLowerCase();
             const filteredDailyCvList = dailyQueryClean
                 ? allDailyCvList.filter(cv => String(cv.name || '').toLowerCase().includes(dailyQueryClean))
@@ -5942,6 +6402,7 @@
                                 <tr>
                                     <th class="py-2.5 px-3 text-center w-10">No</th>
                                     <th class="py-2.5 px-3">Nama PJP</th>
+                                    <th class="py-2.5 px-3 text-center">Status</th>
                                     <th class="py-2.5 px-3">No. SP & Masa Berlaku</th>
                                     <th class="py-2.5 px-3">No. SPKP & Masa Berlaku</th>
                                     <th class="py-2.5 px-3 text-center">Unit</th>
@@ -5953,12 +6414,20 @@
                             <tbody class="divide-y divide-slate-200">
                                 ${cvList.length === 0 ? `
                                     <tr>
-                                        <td colspan="8" class="py-6 text-center text-slate-400">Belum ada data PJP pada wilayah ini.</td>
+                                        <td colspan="9" class="py-6 text-center text-slate-400">Belum ada data PJP pada wilayah ini.</td>
                                     </tr>
                                 ` : cvList.map((cv, idx) => `
-                                    <tr class="hover:bg-slate-50 transition leading-tight">
+                                    <tr class="hover:bg-slate-50 transition leading-tight ${cv.isArchived ? 'bg-slate-100/80 opacity-75' : ''}">
                                         <td class="py-1.5 px-2.5 text-center font-bold text-slate-500">${idx + 1}</td>
-                                        <td class="py-1.5 px-2.5 font-bold text-slate-900">${escapeHtmlText(cv.name)}</td>
+                                        <td class="py-1.5 px-2.5 font-bold text-slate-900">
+                                            ${escapeHtmlText(cv.name)}
+                                            ${cv.isArchived ? '<div class="text-[10px] font-semibold text-amber-700 mt-0.5">Disembunyikan dari Input & Rekap</div>' : ''}
+                                        </td>
+                                        <td class="py-1.5 px-2.5 text-center">
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${cv.isArchived ? 'bg-amber-100 text-amber-800 border border-amber-300' : 'bg-emerald-100 text-emerald-700 border border-emerald-200'}">
+                                                ${cv.isArchived ? 'Arsip' : 'Aktif'}
+                                            </span>
+                                        </td>
                                         <td class="py-1.5 px-2.5">
                                             <div class="font-semibold text-slate-800">${escapeHtmlText(cv.sp)}</div>
                                             <div class="text-[10.5px] text-slate-500">${escapeHtmlText(cv.spMasa)}</div>
@@ -5972,6 +6441,9 @@
                                         <td class="py-1.5 px-2.5 text-right font-bold text-emerald-700">${formatNumber(cv.stockKg)}</td>
                                         <td class="py-1.5 px-2.5 text-center">
                                             <div class="inline-flex items-center gap-1">
+                                                <button type="button" onclick="toggleCvArchive(${cv.id})" title="${cv.isArchived ? 'Aktifkan Kembali PJP' : 'Arsipkan & Sembunyikan PJP'}" class="w-7 h-7 rounded-lg ${cv.isArchived ? 'bg-emerald-50 hover:bg-emerald-600 text-emerald-600' : 'bg-amber-50 hover:bg-amber-500 text-amber-600'} hover:text-white flex items-center justify-center transition">
+                                                    <i class="fa-solid ${cv.isArchived ? 'fa-box-open' : 'fa-box-archive'}"></i>
+                                                </button>
                                                 <button type="button" onclick="openCvModal(${cv.id})" title="Edit PJP" class="w-7 h-7 rounded-lg bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white flex items-center justify-center transition">
                                                     <i class="fa-solid fa-pen"></i>
                                                 </button>
@@ -6292,22 +6764,14 @@
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
                             <div>
                                 <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                                    <i class="fa-solid fa-paintbrush text-indigo-600"></i>
-                                    <span>Custom CSS Injection</span>
+                                    <i class="fa-solid fa-rotate-left text-rose-600"></i>
+                                    <span>Reset Data Wilayah (${loc.label})</span>
                                 </h2>
-                                <p class="text-xs text-slate-500">Tambahkan aturan CSS kustom Anda untuk menyesuaikan warna, ukuran font, spasi, atau gaya tabel secara langsung.</p>
+                                <p class="text-xs text-slate-500">Gunakan tombol ini jika Anda ingin menyamakan kembali data S/D Produksi, Kirim, S/D Kirim, dan Stok ke data default terbaru.</p>
                             </div>
-                            <span class="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-bold self-start">${customUserCss.trim() ? 'Aktif' : 'Default'}</span>
-                        </div>
-                        <textarea id="customCssTextarea" rows="7" placeholder="/* Contoh: */&#10;table td { font-size: 13px; }&#10;header.app-main-header { border-bottom: 3px solid #2563eb !important; }" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3.5 font-mono text-xs text-slate-800 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">${escapeHtmlText(customUserCss)}</textarea>
-                        <div class="flex flex-wrap items-center justify-end gap-2">
-                            <button type="button" onclick="resetCustomUserCss()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                            <button type="button" onclick="resetCurrentLocationDefault()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5 shrink-0">
                                 <i class="fa-solid fa-rotate-left"></i>
-                                <span>Reset CSS</span>
-                            </button>
-                            <button type="button" onclick="saveCustomUserCss()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-check"></i>
-                                <span>Simpan & Terapkan CSS</span>
+                                <span>Reset ke Default</span>
                             </button>
                         </div>
                     </div>
